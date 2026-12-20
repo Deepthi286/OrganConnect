@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ಸಲ್ಲಿಕೆ ಯಶಸ್ವಿಯಾಗಿದೆ | OrganConnect' if current_language == 'kn' else 'Submission Successful | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+
+<section class="card" style="text-align:center; padding:50px 25px;">
+
+    <h1 style="color:#087e8b;">
+        {{ 'ಧನ್ಯವಾದಗಳು!' if current_language == 'kn' else 'Thank You!' }}
+    </h1>
+
+    <h2>
+        {% if current_language == 'kn' %}
+            ನಿಮ್ಮ ಆಸಕ್ತಿಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.
+        {% else %}
+            Your Interest Has Been Submitted Successfully.
+        {% endif %}
+    </h2>
+
+    <p>
+        {% if current_language == 'kn' %}
+            ಅಂಗಾಂಗ ದಾನದ ಜಾಗೃತಿಗೆ ಬೆಂಬಲ ನೀಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.
+        {% else %}
+            Thank you for supporting organ donation awareness.
+        {% endif %}
+    </p>
+
+    <p>
+        {% if current_language == 'kn' %}
+            ಇದು ಜಾಗೃತಿಯಲ್ಲಿನ ಆಸಕ್ತಿ ಸಲ್ಲಿಕೆ ಮಾತ್ರ. ಅಂಗಾಂಗ ದಾನಕ್ಕೆ ಕಾನೂನುಬದ್ಧ ಒಪ್ಪಿಗೆಯಲ್ಲ.
+        {% else %}
+            This is an awareness-interest submission, not legal consent to donate organs.
+        {% endif %}
+    </p>
+
+    <a href="{{ url_for('dashboard') }}" class="btn">
+        {{ 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ' if current_language == 'kn' else 'Back to Dashboard' }}
+    </a>
+
+    <a href="{{ url_for('home') }}" class="btn">
+        {{ 'ಮುಖಪುಟ' if current_language == 'kn' else 'Home' }}
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ಖಾತೆ ರಚಿಸಿ | OrganConnect' if current_language == 'kn' else 'Register | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+
+<style>
+.register-box {
+    max-width: 480px;
+    margin: 40px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.register-box h2 {
+    text-align: center;
+    color: #123b63;
+    margin-bottom: 10px;
+}
+
+.register-box .intro {
+    text-align: center;
+    color: #667;
+    margin-bottom: 22px;
+}
+
+.register-box button {
+    width: 100%;
+}
+</style>
+
+<div class="register-box">
+
+    {% if current_language == 'kn' %}
+        <h2>ಖಾತೆ ರಚಿಸಿ</h2>
+        <p class="intro">OrganConnect ಜಾಗೃತಿ ಸಮುದಾಯಕ್ಕೆ ಸೇರಿ</p>
+    {% else %}
+        <h2>Create Account</h2>
+        <p class="intro">Join the OrganConnect awareness community</p>
+    {% endif %}
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p style="color:red; text-align:center;">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <label>
+            {{ 'ಪೂರ್ಣ ಹೆಸರು' if current_language == 'kn' else 'Full Name' }}
+        </label>
+        <input type="text"
+               name="name"
+               placeholder="{{ 'ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು ನಮೂದಿಸಿ' if current_language == 'kn' else 'Enter your full name' }}"
+               required>
+
+        <label>
+            {{ 'ಇಮೇಲ್ ವಿಳಾಸ' if current_language == 'kn' else 'Email Address' }}
+        </label>
+        <input type="email"
+               name="email"
+               placeholder="{{ 'ನಿಮ್ಮ ಇಮೇಲ್ ನಮೂದಿಸಿ' if current_language == 'kn' else 'Enter your email' }}"
+               required>
+
+        <label>
+            {{ 'ಪಾಸ್‌ವರ್ಡ್' if current_language == 'kn' else 'Password' }}
+        </label>
+        <input type="password"
+               name="password"
+               minlength="8"
+               placeholder="{{ 'ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ (ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು)' if current_language == 'kn' else 'Create a password (minimum 8 characters)' }}"
+               required>
+
+        <button type="submit">
+            {{ 'ಖಾತೆ ರಚಿಸಿ' if current_language == 'kn' else 'Create Account' }}
+        </button>
+
+    </form>
+
+    <p style="margin-top:20px; text-align:center;">
+        {% if current_language == 'kn' %}
+            ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?
+            <a href="{{ url_for('login') }}">ಇಲ್ಲಿ ಲಾಗಿನ್ ಆಗಿ</a>
+        {% else %}
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login Here</a>
+        {% endif %}
+    </p>
+
+    <p style="margin-top:12px; text-align:center;">
+        <a href="{{ url_for('home') }}">
+            {{ 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ' if current_language == 'kn' else 'Back to Home' }}
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

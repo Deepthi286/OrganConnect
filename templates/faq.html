@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ಪ್ರಶ್ನೋತ್ತರಗಳು | OrganConnect' if current_language == 'kn' else 'FAQ | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+<section class="feature-page">
+
+    {% if current_language == 'kn' %}
+        <h1>ಪದೇಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು</h1>
+        <p class="feature-muted">ಇದು ಸಾಮಾನ್ಯ ಜಾಗೃತಿ ಮಾಹಿತಿ ಮಾತ್ರ; ವೈಯಕ್ತಿಕ ವೈದ್ಯಕೀಯ ಸಲಹೆಯಲ್ಲ.</p>
+    {% else %}
+        <h1>Frequently Asked Questions</h1>
+        <p class="feature-muted">General awareness information only; not personal medical advice.</p>
+    {% endif %}
+
+    {% for q, a in faqs %}
+        <div class="feature-card">
+            <h3>{{ q }}</h3>
+            <p>{{ a }}</p>
+        </div>
+    {% endfor %}
+
+</section>
+{% endblock %}

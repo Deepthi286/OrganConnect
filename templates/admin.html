@@ -1,0 +1,398 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ನಿರ್ವಾಹಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ | OrganConnect' if current_language == 'kn' else 'Admin Dashboard | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+
+<style>
+.admin-page {
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 15px;
+    color: #18334d;
+}
+
+.admin-welcome {
+    background: linear-gradient(135deg, #123b63, #168b9b);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+}
+
+.admin-welcome h1 {
+    margin: 0 0 10px;
+}
+
+.admin-section {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.06);
+}
+
+.admin-section h2 {
+    margin-top: 0;
+    color: #123b63;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    padding: 22px;
+    background: #f1f8fa;
+    border-left: 5px solid #087e8b;
+    border-radius: 10px;
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    color: #526579;
+    margin: 0 0 12px;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #123b63;
+}
+
+.admin-button {
+    display: inline-block;
+    padding: 11px 17px;
+    margin: 12px 8px 0 0;
+    border: none;
+    border-radius: 8px;
+    background: #087e8b;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.admin-button:hover {
+    background: #065f68;
+    color: white;
+}
+
+.graph-box {
+    margin-top: 15px;
+}
+
+.city-row {
+    margin-bottom: 20px;
+}
+
+.city-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.bar-background {
+    width: 100%;
+    height: 24px;
+    background: #e8eef2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #087e8b, #21a6a1);
+    border-radius: 20px;
+    min-width: 5px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #e1e7ec;
+    text-align: left;
+}
+
+th {
+    background: #123b63;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f5f9fb;
+}
+
+#searchInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin: 12px 0 18px;
+    border: 1px solid #cbd5df;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.delete-button {
+    background: #c0392b;
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #922b21;
+}
+
+.message {
+    background: #eaf5f7;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.empty-message {
+    padding: 18px;
+    text-align: center;
+    color: #687b8c;
+}
+
+@media(max-width:600px) {
+    .admin-welcome {
+        padding: 22px;
+    }
+
+    .admin-section {
+        padding: 16px;
+    }
+
+    .stat-number {
+        font-size: 26px;
+    }
+}
+</style>
+
+<div class="admin-page">
+
+    <section class="admin-welcome">
+        <h1>
+            {{ 'ನಿರ್ವಾಹಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್' if current_language == 'kn' else 'Admin Dashboard' }}
+        </h1>
+
+        <p>
+            {{ 'OrganConnect ಜಾಗೃತಿ ನೋಂದಣಿಗಳನ್ನು ನಿರ್ವಹಿಸಿ ಮತ್ತು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಿ.' if current_language == 'kn' else 'Manage and monitor OrganConnect awareness registrations.' }}
+        </p>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="admin-section">
+        <h2>
+            {{ 'ಅಂಕಿಅಂಶಗಳು' if current_language == 'kn' else 'Statistics' }}
+        </h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>{{ 'ಒಟ್ಟು ಬಳಕೆದಾರರು' if current_language == 'kn' else 'Total Users' }}</h3>
+                <div class="stat-number">{{ total_users }}</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ 'ಒಟ್ಟು ಆಸಕ್ತಿ ನೋಂದಣಿಗಳು' if current_language == 'kn' else 'Total Interest Registrations' }}</h3>
+                <div class="stat-number">{{ total_interests }}</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ 'ಒಟ್ಟು ಪ್ರತಿಕ್ರಿಯೆಗಳು' if current_language == 'kn' else 'Total Feedback' }}</h3>
+                <div class="stat-number">{{ total_feedback }}</div>
+            </div>
+
+        </div>
+
+        <a class="admin-button" href="{{ url_for('admin_export') }}">
+            {{ 'CSV ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ' if current_language == 'kn' else 'Download CSV' }}
+        </a>
+
+        <a class="admin-button" href="{{ url_for('admin_feedback') }}">
+            {{ 'ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ' if current_language == 'kn' else 'View All Feedback' }}
+        </a>
+
+        <a class="admin-button" href="{{ url_for('admin_reports') }}">
+            {{ 'ವರದಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ' if current_language == 'kn' else 'View Reports' }}
+        </a>
+
+        <a class="admin-button" href="{{ url_for('admin_hospitals') }}">
+            {{ 'ಆಸ್ಪತ್ರೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ' if current_language == 'kn' else 'Manage Hospitals' }}
+        </a>
+    </section>
+
+    <section class="admin-section">
+        <h2>
+            {{ 'ನಗರವಾರು ನೋಂದಣಿ ಗ್ರಾಫ್' if current_language == 'kn' else 'Registration Graph by City' }}
+        </h2>
+
+        <div class="graph-box">
+            {% if city_stats and total_interests > 0 %}
+
+                {% for item in city_stats %}
+                    <div class="city-row">
+
+                        <div class="city-label">
+                            <span>{{ item.city }}</span>
+                            <span>{{ item.total }}</span>
+                        </div>
+
+                        <div class="bar-background">
+                            <div class="bar-fill"
+                                 style="width: {{ (item.total / total_interests * 100) }}%;">
+                            </div>
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            {% else %}
+                <p class="empty-message">
+                    {{ 'ಇನ್ನೂ ಯಾವುದೇ ನೋಂದಣಿಗಳು ಲಭ್ಯವಿಲ್ಲ.' if current_language == 'kn' else 'No registrations available yet.' }}
+                </p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <h2>
+            {{ 'ಇತ್ತೀಚಿನ ನೋಂದಣಿಗಳು' if current_language == 'kn' else 'Latest Registrations' }}
+        </h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>{{ 'ಹೆಸರು' if current_language == 'kn' else 'Name' }}</th>
+                        <th>Email</th>
+                        <th>{{ 'ನಗರ' if current_language == 'kn' else 'City' }}</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for person in latest_interests %}
+                        <tr>
+                            <td>{{ person.id }}</td>
+                            <td>{{ person.name }}</td>
+                            <td>{{ person.email }}</td>
+                            <td>{{ person.city }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                {{ 'ಯಾವುದೇ ನೋಂದಣಿಗಳು ಲಭ್ಯವಿಲ್ಲ.' if current_language == 'kn' else 'No registrations available.' }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <h2>
+            {{ 'ನೋಂದಣಿಗಳನ್ನು ಹುಡುಕಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ' if current_language == 'kn' else 'Search and Manage Registrations' }}
+        </h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="{{ 'ಹೆಸರು, ಇಮೇಲ್ ಅಥವಾ ನಗರದಿಂದ ಹುಡುಕಿ...' if current_language == 'kn' else 'Search by name, email or city...' }}"
+            onkeyup="searchTable()"
+        >
+
+        <div class="table-container">
+            <table id="interestTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>{{ 'ಹೆಸರು' if current_language == 'kn' else 'Name' }}</th>
+                        <th>{{ 'ವಯಸ್ಸು' if current_language == 'kn' else 'Age' }}</th>
+                        <th>Email</th>
+                        <th>{{ 'ದೂರವಾಣಿ' if current_language == 'kn' else 'Phone' }}</th>
+                        <th>{{ 'ನಗರ' if current_language == 'kn' else 'City' }}</th>
+                        <th>{{ 'ಕಾರ್ಯ' if current_language == 'kn' else 'Action' }}</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for person in interests %}
+                        <tr>
+                            <td>{{ person.id }}</td>
+                            <td>{{ person.name }}</td>
+                            <td>{{ person.age }}</td>
+                            <td>{{ person.email }}</td>
+                            <td>{{ person.phone }}</td>
+                            <td>{{ person.city }}</td>
+                            <td>
+                                <form
+                                    action="{{ url_for('admin_delete', interest_id=person.id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('{{ 'ಈ ನೋಂದಣಿಯನ್ನು ಅಳಿಸಲು ನಿಮಗೆ ಖಚಿತವೇ?' if current_language == 'kn' else 'Are you sure you want to delete this registration?' }}');"
+                                >
+                                    <button class="delete-button" type="submit">
+                                        {{ 'ಅಳಿಸಿ' if current_language == 'kn' else 'Delete' }}
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                {{ 'ಯಾವುದೇ ನೋಂದಣಿಗಳು ಲಭ್ಯವಿಲ್ಲ.' if current_language == 'kn' else 'ಯಾವುದೇ ನೋಂದಣಿಗಳು ಲಭ್ಯವಿಲ್ಲ.' if current_language == 'kn' else 'No registrations available.' }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script>
+function searchTable() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toLowerCase();
+    const table = document.getElementById("interestTable");
+    const rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        const text = rows[i].innerText.toLowerCase();
+        rows[i].style.display = text.includes(filter) ? "" : "none";
+    }
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="{{ 'kn' if current_language == 'kn' else 'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}OrganConnect | Every Life Matters{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<header class="main-header">
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">✚</span>
+            Organ<span>Connect</span>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">
+                {% if current_language == 'kn' %}ಮುಖಪುಟ{% else %}Home{% endif %}
+            </a>
+
+            <a href="{{ url_for('about') }}">
+                {% if current_language == 'kn' %}ನಮ್ಮ ಬಗ್ಗೆ{% else %}About{% endif %}
+            </a>
+
+            {% if session.get('user_id') %}
+
+                <a href="{{ url_for('dashboard') }}">
+                    {% if current_language == 'kn' %}ಡ್ಯಾಶ್‌ಬೋರ್ಡ್{% else %}Dashboard{% endif %}
+                </a>
+
+                <a href="{{ url_for('profile') }}">
+                    {% if current_language == 'kn' %}ನನ್ನ ಪ್ರೊಫೈಲ್{% else %}Profile{% endif %}
+                </a>
+
+                <a href="{{ url_for('feedback') }}">
+                    {% if current_language == 'kn' %}ಪ್ರತಿಕ್ರಿಯೆ{% else %}Feedback{% endif %}
+                </a>
+
+                <a href="{{ url_for('logout') }}">
+                    {% if current_language == 'kn' %}ಲಾಗ್‌ಔಟ್{% else %}Logout{% endif %}
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}">
+                    {% if current_language == 'kn' %}ಲಾಗಿನ್{% else %}Login{% endif %}
+                </a>
+
+                <a href="{{ url_for('register') }}" class="nav-button">
+                    {% if current_language == 'kn' %}ನೋಂದಣಿ{% else %}Get Started{% endif %}
+                </a>
+
+            {% endif %}
+
+            {% if session.get('admin_logged_in') %}
+                <a href="{{ url_for('admin') }}">Admin</a>
+                <a href="{{ url_for('admin_feedback') }}">Feedback Management</a>
+                <a href="{{ url_for('admin_logout') }}">Admin Logout</a>
+            {% endif %}
+
+        </div>
+
+        <div class="language-switch">
+            <form action="{{ url_for('set_language') }}" method="POST">
+
+                <button type="submit" name="language" value="en"
+                        class="{% if current_language == 'en' %}active-language{% endif %}">
+                    English
+                </button>
+
+                <button type="submit" name="language" value="kn"
+                        class="{% if current_language == 'kn' %}active-language{% endif %}">
+                    ಕನ್ನಡ
+                </button>
+
+            </form>
+        </div>
+
+    </nav>
+</header>
+
+<main class="main-content">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-about">
+            <h2>OrganConnect</h2>
+            <p>Every Life Matters.</p>
+
+            <p>
+                {% if current_language == 'kn' %}
+                    ಜಾಗೃತಿ ಮೂಡಿಸಿ. ಭರವಸೆ ಹಂಚಿಕೊಳ್ಳಿ.
+                {% else %}
+                    Building awareness. Inspiring hope.
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>
+                {% if current_language == 'kn' %}ಮುಖ್ಯ ಲಿಂಕ್‌ಗಳು{% else %}Quick Links{% endif %}
+            </h3>
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+
+        <div class="footer-mission">
+            <h3>
+                {% if current_language == 'kn' %}ನಮ್ಮ ಉದ್ದೇಶ{% else %}Our Mission{% endif %}
+            </h3>
+
+            <p>
+                {% if current_language == 'kn' %}
+                    ವಿಶ್ವಾಸಾರ್ಹ ಮಾಹಿತಿ ಮತ್ತು ಶಿಕ್ಷಣದ ಮೂಲಕ
+                    ಅಂಗಾಂಗ ದಾನದ ಬಗ್ಗೆ ಜಾಗೃತಿ ಮೂಡಿಸುವುದು.
+                {% else %}
+                    Creating awareness about organ donation
+                    through reliable information and education.
+                {% endif %}
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 OrganConnect. All Rights Reserved.</p>
+        <p>Knowledge • Awareness • Humanity</p>
+    </div>
+
+</footer>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

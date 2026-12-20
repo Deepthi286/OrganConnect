@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ನಿರ್ವಾಹಕರ ಲಾಗಿನ್ | OrganConnect' if current_language == 'kn' else 'Admin Login | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .admin-login-box {
+        max-width: 430px;
+        margin: 55px auto;
+        padding: 35px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .admin-login-box h2 {
+        color: #123b63;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .admin-login-box p {
+        text-align: center;
+        color: #667;
+    }
+
+    .admin-login-box button {
+        width: 100%;
+    }
+
+    .admin-note {
+        background: #eaf5f7;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="admin-login-box">
+
+    <h2>
+        {{ 'ನಿರ್ವಾಹಕರ ಲಾಗಿನ್' if current_language == 'kn' else 'Admin Login' }}
+    </h2>
+
+    <p>
+        {% if current_language == 'kn' %}
+            OrganConnect ನಿರ್ವಹಣಾ ವಿಭಾಗಕ್ಕೆ ಪ್ರವೇಶಿಸಿ.
+        {% else %}
+            Access the OrganConnect administration panel.
+        {% endif %}
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color:red;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('admin_login') }}">
+
+        <label>
+            {{ 'ನಿರ್ವಾಹಕರ ಬಳಕೆದಾರ ಹೆಸರು' if current_language == 'kn' else 'Admin Username' }}
+        </label>
+
+        <input
+            type="text"
+            name="username"
+            placeholder="{{ 'ಬಳಕೆದಾರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ' if current_language == 'kn' else 'Enter admin username' }}"
+            required
+        >
+
+        <label>
+            {{ 'ನಿರ್ವಾಹಕರ ಪಾಸ್‌ವರ್ಡ್' if current_language == 'kn' else 'Admin Password' }}
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="{{ 'ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ' if current_language == 'kn' else 'Enter admin password' }}"
+            required
+        >
+
+        <button type="submit">
+            {{ 'ನಿರ್ವಾಹಕರಾಗಿ ಲಾಗಿನ್' if current_language == 'kn' else 'Login as Admin' }}
+        </button>
+
+    </form>
+
+    <div class="admin-note">
+        {% if current_language == 'kn' %}
+            ಈ ಲಾಗಿನ್ ಅಧಿಕೃತ ಪ್ರಾಜೆಕ್ಟ್ ನಿರ್ವಹಣೆಗಾಗಿ ಮಾತ್ರ.
+        {% else %}
+            This login is for authorised project administration only.
+        {% endif %}
+    </div>
+
+    <p style="margin-top:20px;">
+        <a href="{{ url_for('home') }}">
+            {{ 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ' if current_language == 'kn' else 'Back to Home' }}
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

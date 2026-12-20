@@ -1,0 +1,695 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'OrganConnect - ಪ್ರತಿಯೊಂದು ಜೀವವೂ ಅಮೂಲ್ಯ' if current_language == 'kn' else 'OrganConnect - Every Life Matters' }}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Home page only: let sections run full width */
+body .main-content { width: 100%; max-width: none; margin: 0; }
+
+.oc-home {
+    --navy: #082c49;
+    --teal: #0f9d94;
+    --teal-l: #20b6a5;
+    --mint: #e8f7f5;
+    --ink: #16324a;
+    --muted: #5d7083;
+    --line: #e1ebf0;
+    color: var(--ink);
+    overflow-x: hidden;
+}
+.oc-home * { box-sizing: border-box; }
+.oc-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- HERO ---------- */
+.oc-hero {
+    position: relative;
+    color: #fff;
+    padding: 84px 0 118px;
+    overflow: hidden;
+    background:
+        radial-gradient(900px 420px at 88% 8%, rgba(32,182,165,.38), transparent 60%),
+        radial-gradient(700px 500px at 0% 100%, rgba(21,112,160,.45), transparent 60%),
+        linear-gradient(125deg, #06263f, #075b70);
+}
+.oc-hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 15%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 70% 30%, #000 15%, transparent 75%);
+}
+.oc-hero::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 56px;
+    background: #f4f8fb;
+    border-radius: 56px 56px 0 0;
+}
+.oc-hero .oc-wrap {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 48px;
+    align-items: center;
+}
+.oc-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.22);
+    color: #bff3ea;
+    font-size: .76rem; font-weight: 700; letter-spacing: 1.4px;
+}
+.oc-pill i {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #38e0c8;
+    box-shadow: 0 0 0 4px rgba(56,224,200,.25);
+}
+.oc-hero h1 {
+    font-size: clamp(2.5rem, 5.2vw, 4.2rem);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin: 22px 0 18px;
+    color: #fff;
+}
+html[lang="kn"] .oc-hero h1 { line-height: 1.35; letter-spacing: 0; }
+.oc-hero h1 span {
+    background: linear-gradient(90deg, #9ce9dc, #e9fffb);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+}
+.oc-lead {
+    font-size: 1.1rem; line-height: 1.85;
+    max-width: 560px; color: #d6ecf1; margin: 0;
+}
+.oc-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.oc-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 800; font-size: .98rem;
+    text-decoration: none;
+    transition: transform .18s, box-shadow .2s, background .2s, color .2s;
+}
+.oc-btn-primary {
+    background: var(--teal-l); color: #04283a;
+    box-shadow: 0 10px 24px rgba(32,182,165,.35);
+}
+.oc-btn-primary:hover { transform: translateY(-2px); background: #5fe0cf; color: #04283a; }
+.oc-btn-ghost {
+    color: #fff; border: 1.5px solid rgba(255,255,255,.45);
+    background: rgba(255,255,255,.06);
+}
+.oc-btn-ghost:hover { background: #fff; color: var(--navy); }
+.oc-hero-note { margin-top: 24px; font-size: .86rem; color: #a9d3da; }
+
+/* hero visual */
+.oc-visual { position: relative; height: 390px; display: grid; place-items: center; }
+.oc-orb {
+    width: 230px; height: 230px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, #d9fff6, #4fc9ba);
+    box-shadow:
+        0 0 0 18px rgba(255,255,255,.06),
+        0 0 0 40px rgba(255,255,255,.04),
+        0 30px 60px rgba(0,0,0,.28);
+    animation: ocPulse 3.2s ease-in-out infinite;
+}
+.oc-orb span { font-size: 96px; line-height: 1; font-weight: 800; color: #07536a; }
+.oc-ecg {
+    position: absolute; bottom: 26px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; max-width: 80%;
+}
+.oc-ecg path {
+    fill: none; stroke: #7ff0dd; stroke-width: 3;
+    stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 420; stroke-dashoffset: 420;
+    animation: ocDraw 3.2s ease-in-out infinite;
+}
+.oc-float {
+    position: absolute;
+    display: flex; align-items: center; gap: 9px;
+    padding: 10px 16px;
+    background: #fff; color: var(--navy);
+    border-radius: 14px;
+    font-weight: 700; font-size: .84rem;
+    box-shadow: 0 14px 30px rgba(0,0,0,.25);
+    animation: ocFloat 5s ease-in-out infinite;
+}
+.oc-float b { font-size: 1.15rem; }
+.oc-f1 { top: 26px; left: 2%; }
+.oc-f2 { top: 112px; right: 0; animation-delay: -1.6s; }
+.oc-f3 { bottom: 92px; left: 0; animation-delay: -3.1s; }
+
+@keyframes ocPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+@keyframes ocFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes ocDraw {
+    0% { stroke-dashoffset: 420; }
+    60%,100% { stroke-dashoffset: 0; }
+}
+
+/* ---------- TRUST STRIP ---------- */
+.oc-trust { position: relative; z-index: 2; margin-top: -58px; }
+.oc-trust-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 20px 44px rgba(8,44,73,.12);
+}
+.oc-trust-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 22px 24px;
+    border-right: 1px solid var(--line);
+}
+.oc-trust-item:last-child { border-right: 0; }
+.oc-trust-icon {
+    flex: none; width: 46px; height: 46px; border-radius: 13px;
+    display: grid; place-items: center; font-size: 22px;
+    background: var(--mint);
+}
+.oc-trust-item strong { display: block; color: var(--navy); line-height: 1.35; }
+.oc-trust-item small { color: var(--muted); font-size: .82rem; line-height: 1.4; display: block; }
+
+/* ---------- SECTIONS ---------- */
+.oc-section { padding: 78px 0; }
+.oc-band { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.oc-heading { text-align: center; max-width: 720px; margin: 0 auto 42px; }
+.oc-eyebrow {
+    display: inline-block; color: var(--teal);
+    font-size: .78rem; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 10px;
+}
+.oc-heading h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    line-height: 1.3; color: var(--navy);
+    margin: 0 0 12px; letter-spacing: -.01em;
+}
+.oc-heading p { color: var(--muted); line-height: 1.8; margin: 0; }
+
+/* about + steps */
+.oc-about-grid {
+    display: grid; grid-template-columns: 1.1fr .9fr;
+    gap: 40px; align-items: center;
+}
+.oc-about-text p { line-height: 1.95; color: #405468; font-size: 1.02rem; margin: 0 0 16px; }
+.oc-about-text h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.3;
+    color: var(--navy); margin: 0 0 18px;
+}
+.oc-steps {
+    list-style: none; margin: 0; padding: 28px;
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 14px 34px rgba(8,44,73,.08);
+}
+.oc-steps li { display: flex; gap: 16px; padding: 14px 0; position: relative; }
+.oc-steps li + li { border-top: 1px dashed var(--line); }
+.oc-step-num {
+    flex: none; width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center;
+    font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+}
+.oc-steps h3 { margin: 0 0 4px; color: var(--navy); font-size: 1.05rem; }
+.oc-steps p { margin: 0; color: var(--muted); line-height: 1.7; font-size: .95rem; }
+
+/* cards */
+.oc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.oc-card {
+    position: relative;
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 20px; padding: 24px;
+    box-shadow: 0 8px 24px rgba(8,44,73,.06);
+    transition: transform .22s, box-shadow .22s, border-color .22s;
+    min-width: 0;
+}
+.oc-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(8,44,73,.14);
+    border-color: #bfe5df;
+}
+.oc-card h3 { color: var(--navy); margin: 14px 0 8px; font-size: 1.15rem; line-height: 1.4; }
+.oc-card p { color: var(--muted); line-height: 1.8; margin: 0; font-size: .96rem; }
+.oc-organ {
+    height: 210px; padding: 12px;
+    display: grid; place-items: center; overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #f1f8fa, #e4f3f1);
+}
+.oc-organ svg { width: 100%; height: 100%; max-width: 240px; max-height: 195px; }
+
+.oc-feature-icon {
+    width: 56px; height: 56px; border-radius: 16px;
+    display: grid; place-items: center; font-size: 28px;
+    background: var(--mint);
+}
+.oc-feature a {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 14px; font-weight: 800;
+    color: var(--teal); text-decoration: none;
+}
+.oc-feature a::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+.oc-feature:hover a { gap: 10px; }
+
+/* ---------- CTA ---------- */
+.oc-cta {
+    position: relative; overflow: hidden;
+    text-align: center; color: #fff;
+    padding: 58px 28px;
+    border-radius: 26px;
+    background: linear-gradient(120deg, #082c49, #0b6b78 60%, #12a39a);
+    box-shadow: 0 24px 50px rgba(8,44,73,.22);
+}
+.oc-cta::before, .oc-cta::after {
+    content: ""; position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,.07);
+}
+.oc-cta::before { width: 280px; height: 280px; top: -110px; left: -70px; }
+.oc-cta::after { width: 220px; height: 220px; bottom: -90px; right: -50px; }
+.oc-cta > * { position: relative; z-index: 1; }
+.oc-cta h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.35; margin: 0 0 12px; color: #fff; }
+.oc-cta p { color: #d3eef0; max-width: 560px; margin: 0 auto 26px; line-height: 1.8; }
+
+/* ---------- DISCLAIMER ---------- */
+.oc-disclaimer {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 22px 26px;
+    background: #fff8e8; border: 1px solid #f1deae;
+    border-left: 5px solid #d39a38;
+    border-radius: 14px;
+}
+.oc-disclaimer .oc-d-icon { font-size: 26px; line-height: 1.2; }
+.oc-disclaimer h3 { margin: 0 0 6px; color: #79521a; }
+.oc-disclaimer p { margin: 0; line-height: 1.8; color: #5e4a25; }
+
+/* ---------- SCROLL REVEAL (works without JS too) ---------- */
+.oc-reveal { transition: opacity .6s ease, transform .6s ease; }
+.oc-reveal.oc-pre { opacity: 0; transform: translateY(22px); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 980px) {
+    .oc-hero .oc-wrap { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+    .oc-lead { margin: 0 auto; }
+    .oc-actions { justify-content: center; }
+    .oc-visual { height: 300px; }
+    .oc-orb { width: 180px; height: 180px; }
+    .oc-orb span { font-size: 76px; }
+    .oc-float { display: none; }
+    .oc-trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .oc-trust-item:nth-child(2) { border-right: 0; }
+    .oc-trust-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .oc-about-grid { grid-template-columns: 1fr; }
+    .oc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+    .oc-hero { padding: 56px 0 100px; }
+    .oc-section { padding: 52px 0; }
+    .oc-wrap { padding: 0 18px; }
+    .oc-grid { grid-template-columns: 1fr; }
+    .oc-trust-grid { grid-template-columns: 1fr; }
+    .oc-trust-item { border-right: 0; border-bottom: 1px solid var(--line); }
+    .oc-trust-item:last-child { border-bottom: 0; }
+    .oc-btn { width: 100%; justify-content: center; }
+    .oc-disclaimer { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .oc-orb, .oc-float, .oc-ecg path { animation: none; }
+    .oc-ecg path { stroke-dashoffset: 0; }
+    .oc-reveal { transition: none; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% set kn = (current_language == 'kn') %}
+
+<div class="oc-home">
+
+<!-- ================= HERO ================= -->
+<section class="oc-hero">
+<div class="oc-wrap">
+
+    <div>
+        <span class="oc-pill"><i></i>
+            {{ 'ಜಾಗೃತಿ • ಮಾನವೀಯತೆ • ಭರವಸೆ' if kn else 'AWARENESS • HUMANITY • HOPE' }}
+        </span>
+
+        {% if kn %}
+            <h1>ಪ್ರತಿಯೊಂದು <span>ಜೀವವೂ</span> ಅಮೂಲ್ಯ.</h1>
+            <p class="oc-lead">ಅಂಗಾಂಗ ದಾನದ ಮಹತ್ವವನ್ನು ತಿಳಿಯಿರಿ. ಸರಿಯಾದ ಮಾಹಿತಿಯನ್ನು ಪಡೆದುಕೊಳ್ಳಿ. ಜಾಗೃತಿಯ ಮೂಲಕ ಸಮಾಜದಲ್ಲಿ ಬದಲಾವಣೆ ತರಲು ಸಹಕರಿಸಿ.</p>
+        {% else %}
+            <h1>Every <span>Life</span> Matters.</h1>
+            <p class="oc-lead">Discover the importance of organ donation. Get reliable information and help create an informed and caring community.</p>
+        {% endif %}
+
+        <div class="oc-actions">
+            <a class="oc-btn oc-btn-primary" href="{{ url_for('register') }}">
+                {{ 'ಪ್ರಾರಂಭಿಸಿ' if kn else 'Get Started' }} →
+            </a>
+            <a class="oc-btn oc-btn-ghost" href="{{ url_for('articles') }}">
+                {{ 'ಲೇಖನಗಳನ್ನು ಓದಿ' if kn else 'Read Articles' }}
+            </a>
+        </div>
+
+        <p class="oc-hero-note">
+            {{ 'ಇದು ಶೈಕ್ಷಣಿಕ ಜಾಗೃತಿ ವೇದಿಕೆ; ಅಧಿಕೃತ ದಾನಿ ನೋಂದಣಿ ಅಲ್ಲ.' if kn else 'An educational awareness platform, not an official donor registry.' }}
+        </p>
+    </div>
+
+    <div class="oc-visual" aria-hidden="true">
+        <div class="oc-orb"><span>✚</span></div>
+
+        <svg class="oc-ecg" viewBox="0 0 300 60">
+            <path d="M0 32 H78 L92 32 L103 8 L118 54 L130 32 H168 L178 24 L188 32 H300"/>
+        </svg>
+
+        <div class="oc-float oc-f1"><b>🌐</b> {{ 'ಇಂಗ್ಲಿಷ್ • ಕನ್ನಡ' if kn else 'English • ಕನ್ನಡ' }}</div>
+        <div class="oc-float oc-f2"><b>📘</b> {{ 'ವಿಶ್ವಾಸಾರ್ಹ ಮಾಹಿತಿ' if kn else 'Reliable Information' }}</div>
+        <div class="oc-float oc-f3"><b>❤️</b> {{ 'ಜ್ಞಾನ • ಕಾಳಜಿ • ಮಾನವೀಯತೆ' if kn else 'Knowledge • Care • Humanity' }}</div>
+    </div>
+
+</div>
+</section>
+
+<!-- ================= TRUST STRIP ================= -->
+<section class="oc-trust">
+<div class="oc-wrap">
+<div class="oc-trust-grid oc-reveal">
+
+    <div class="oc-trust-item">
+        <div class="oc-trust-icon">🌐</div>
+        <div>
+            <strong>{{ 'ಇಂಗ್ಲಿಷ್ & ಕನ್ನಡ' if kn else 'English & ಕನ್ನಡ' }}</strong>
+            <small>{{ 'ಸಂಪೂರ್ಣ ದ್ವಿಭಾಷಾ ವೇದಿಕೆ' if kn else 'Fully bilingual platform' }}</small>
+        </div>
+    </div>
+
+    <div class="oc-trust-item">
+        <div class="oc-trust-icon">📘</div>
+        <div>
+            <strong>{{ 'ವಿಶ್ವಾಸಾರ್ಹ ಮಾಹಿತಿ' if kn else 'Reliable Information' }}</strong>
+            <small>{{ 'ಜಾಗೃತಿ ಕೇಂದ್ರಿತ ವಿಷಯ' if kn else 'Awareness-first content' }}</small>
+        </div>
+    </div>
+
+    <div class="oc-trust-item">
+        <div class="oc-trust-icon">🧠</div>
+        <div>
+            <strong>{{ 'ಕಲಿಯಿರಿ ಮತ್ತು ಪರೀಕ್ಷಿಸಿ' if kn else 'Learn & Test' }}</strong>
+            <small>{{ 'ಲೇಖನಗಳು, ಪ್ರಶ್ನೋತ್ತರ, ರಸಪ್ರಶ್ನೆ' if kn else 'Articles, FAQ and quiz' }}</small>
+        </div>
+    </div>
+
+    <div class="oc-trust-item">
+        <div class="oc-trust-icon">🏥</div>
+        <div>
+            <strong>{{ 'ಆಸ್ಪತ್ರೆ ಮಾಹಿತಿ' if kn else 'Hospital Directory' }}</strong>
+            <small>{{ 'ಪಟ್ಟಿ ಮಾಡಿದ ಆಸ್ಪತ್ರೆಗಳನ್ನು ಹುಡುಕಿ' if kn else 'Find listed hospitals' }}</small>
+        </div>
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- ================= ABOUT + HOW IT WORKS ================= -->
+<section class="oc-section" id="awareness">
+<div class="oc-wrap oc-about-grid">
+
+    <div class="oc-about-text oc-reveal">
+        <span class="oc-eyebrow">{{ 'ನಮ್ಮ ಬಗ್ಗೆ' if kn else 'About Us' }}</span>
+        <h2>{{ 'OrganConnect ಬಗ್ಗೆ' if kn else 'About OrganConnect' }}</h2>
+
+        {% if kn %}
+            <p>OrganConnect ಒಂದು ಅಂಗಾಂಗ ದಾನ ಜಾಗೃತಿ ವೇದಿಕೆಯಾಗಿದೆ. ಅಂಗಾಂಗ ದಾನದ ಮಹತ್ವ, ಅದರ ಅಗತ್ಯತೆ ಮತ್ತು ಸಮಾಜದಲ್ಲಿ ಅದರ ಪಾತ್ರದ ಬಗ್ಗೆ ಜನರಿಗೆ ಸರಿಯಾದ ಮಾಹಿತಿಯನ್ನು ಒದಗಿಸುವುದು ನಮ್ಮ ಉದ್ದೇಶವಾಗಿದೆ.</p>
+            <p>ಲೇಖನಗಳು, ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು, ಚಾಟ್‌ಬಾಟ್ ಮತ್ತು ಜಾಗೃತಿ ರಸಪ್ರಶ್ನೆಗಳ ಮೂಲಕ ಜನರು ಸುಲಭವಾಗಿ ಮಾಹಿತಿಯನ್ನು ತಿಳಿದುಕೊಳ್ಳಬಹುದು. ಜಾಗೃತಿಯ ಮೂಲಕ ಮಾನವೀಯತೆ ಮತ್ತು ಸಹಾಯದ ಮನೋಭಾವವನ್ನು ಬೆಳೆಸುವುದು ನಮ್ಮ ಗುರಿಯಾಗಿದೆ.</p>
+        {% else %}
+            <p>OrganConnect is an organ donation awareness platform designed to help people understand the importance of organ donation. Our goal is to provide clear, useful and reliable educational information.</p>
+            <p>Through articles, frequently asked questions, a chatbot and an awareness quiz, users can explore information and improve their understanding. We aim to encourage awareness, kindness and a spirit of helping others.</p>
+        {% endif %}
+
+        <a class="oc-btn oc-btn-primary" href="{{ url_for('about') }}" style="margin-top:8px">
+            {{ 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ' if kn else 'Learn More' }} →
+        </a>
+    </div>
+
+    <ol class="oc-steps oc-reveal">
+        <li>
+            <span class="oc-step-num">1</span>
+            <div>
+                <h3>{{ 'ತಿಳಿಯಿರಿ' if kn else 'Learn' }}</h3>
+                <p>{{ 'ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಲೇಖನಗಳು ಮತ್ತು ಪ್ರಶ್ನೋತ್ತರಗಳನ್ನು ಓದಿ.' if kn else 'Read articles and FAQs in English or Kannada.' }}</p>
+            </div>
+        </li>
+        <li>
+            <span class="oc-step-num">2</span>
+            <div>
+                <h3>{{ 'ಪರೀಕ್ಷಿಸಿ' if kn else 'Test' }}</h3>
+                <p>{{ 'ಜಾಗೃತಿ ರಸಪ್ರಶ್ನೆ ತೆಗೆದುಕೊಳ್ಳಿ ಮತ್ತು ಚಾಟ್‌ಬಾಟ್‌ಗೆ ಪ್ರಶ್ನೆ ಕೇಳಿ.' if kn else 'Take the awareness quiz and ask the chatbot your questions.' }}</p>
+            </div>
+        </li>
+        <li>
+            <span class="oc-step-num">3</span>
+            <div>
+                <h3>{{ 'ಹಂಚಿಕೊಳ್ಳಿ' if kn else 'Share' }}</h3>
+                <p>{{ 'ನಿಮ್ಮ ಆಸಕ್ತಿಯನ್ನು ನೋಂದಾಯಿಸಿ ಮತ್ತು ಜಾಗೃತಿಯನ್ನು ಹರಡಿ.' if kn else 'Register your interest and help spread awareness.' }}</p>
+            </div>
+        </li>
+    </ol>
+
+</div>
+</section>
+
+<!-- ================= ORGANS ================= -->
+<section class="oc-section oc-band" id="organs">
+<div class="oc-wrap">
+
+    <div class="oc-heading oc-reveal">
+        <span class="oc-eyebrow">{{ 'ಅಂಗಾಂಗಗಳು' if kn else 'Anatomy' }}</span>
+        <h2>{{ 'ಪ್ರಮುಖ ಅಂಗಾಂಗಗಳ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ' if kn else 'Know About Important Organs' }}</h2>
+        <p>{{ 'ಮಾನವ ದೇಹದ ಪ್ರಮುಖ ಅಂಗಾಂಗಗಳ ಕಾರ್ಯ ಮತ್ತು ಮಹತ್ವವನ್ನು ತಿಳಿಯಿರಿ.' if kn else 'Learn about the functions and importance of important organs in the human body.' }}</p>
+    </div>
+
+    <div class="oc-grid">
+
+        <!-- KIDNEY -->
+        <div class="oc-card oc-reveal">
+            <div class="oc-organ">
+<svg viewBox="0 0 240 190" role="img" aria-label="Human kidney anatomy illustration">
+<defs>
+<linearGradient id="kidneyShade" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#d98275"/>
+<stop offset="100%" stop-color="#9e3e43"/>
+</linearGradient>
+<linearGradient id="kidneyInner" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#f3c5a4"/>
+<stop offset="100%" stop-color="#d98c78"/>
+</linearGradient>
+</defs>
+<path d="M91 25 C51 12 27 43 31 83 C34 122 57 155 91 158 C119 160 133 136 119 113 C108 94 108 79 125 62 C143 43 119 29 91 25Z"
+fill="url(#kidneyShade)" stroke="#80383e" stroke-width="3"/>
+<path d="M87 43 C57 34 43 57 48 85 C52 111 66 137 88 139 C104 140 112 126 101 110 C86 88 91 69 108 57 C113 50 101 45 87 43Z"
+fill="url(#kidneyInner)" stroke="#f5d0b5" stroke-width="2"/>
+<path d="M59 60 L81 75 L64 91Z" fill="#bd6a63"/>
+<path d="M53 91 L78 96 L65 117Z" fill="#bd6a63"/>
+<path d="M75 116 L91 101 L94 132Z" fill="#bd6a63"/>
+<path d="M82 54 L99 66 L83 81Z" fill="#bd6a63"/>
+<path d="M102 70 C119 76 126 88 111 102 C104 110 102 118 107 128"
+fill="none" stroke="#f5dfb6" stroke-width="8" stroke-linecap="round"/>
+<path d="M107 128 C108 145 113 157 118 177"
+fill="none" stroke="#e6c18e" stroke-width="8" stroke-linecap="round"/>
+<path d="M132 79 C151 75 162 72 180 61" fill="none" stroke="#bd414b" stroke-width="8" stroke-linecap="round"/>
+<path d="M132 89 C154 95 164 105 181 112" fill="none" stroke="#477eae" stroke-width="8" stroke-linecap="round"/>
+<path d="M149 76 L156 59 M154 94 L161 111" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M35 36 L9 20" stroke="#8b5551" stroke-width="1.5"/>
+<text x="5" y="15" font-size="9" fill="#68413e">Kidney</text>
+<path d="M178 60 L202 39" stroke="#bd414b" stroke-width="1.5"/>
+<text x="184" y="30" font-size="9" fill="#9b3c45">Artery</text>
+<path d="M180 112 L205 129" stroke="#477eae" stroke-width="1.5"/>
+<text x="190" y="141" font-size="9" fill="#477eae">Vein</text>
+<text x="121" y="185" font-size="9" fill="#9b704b">Ureter</text>
+</svg>
+            </div>
+            <h3>{{ 'ಮೂತ್ರಪಿಂಡಗಳು' if kn else 'Kidneys' }}</h3>
+            <p>{{ 'ಮೂತ್ರಪಿಂಡಗಳು ರಕ್ತದಲ್ಲಿರುವ ತ್ಯಾಜ್ಯ ಮತ್ತು ಹೆಚ್ಚುವರಿ ದ್ರವವನ್ನು ಶೋಧಿಸಿ ದೇಹದ ಸಮತೋಲನ ಕಾಪಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ.' if kn else "Kidneys filter waste and extra fluid from the blood and help maintain the body's fluid balance." }}</p>
+        </div>
+
+        <!-- LUNGS -->
+        <div class="oc-card oc-reveal">
+            <div class="oc-organ">
+<svg viewBox="0 0 240 190" role="img" aria-label="Human lungs anatomy illustration">
+<defs>
+<linearGradient id="lungShade" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#f6a6a1"/>
+<stop offset="100%" stop-color="#cf626d"/>
+</linearGradient>
+</defs>
+<path d="M120 13 L120 69" stroke="#d9a66c" stroke-width="13" stroke-linecap="round"/>
+<path d="M120 55 L91 82 M120 55 L149 82" stroke="#d9a66c" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M113 22 H127 M113 32 H127 M113 42 H127" stroke="#fff0cf" stroke-width="2"/>
+<path d="M105 66 C87 57 69 68 57 91 C43 117 43 155 60 166 C75 177 98 161 105 143 C112 123 109 91 105 66Z"
+fill="url(#lungShade)" stroke="#b95761" stroke-width="2"/>
+<path d="M135 66 C153 57 171 68 183 91 C197 117 197 155 180 166 C165 177 142 161 135 143 C128 123 131 91 135 66Z"
+fill="url(#lungShade)" stroke="#b95761" stroke-width="2"/>
+<path d="M120 55 L94 83 L79 108 M120 55 L146 83 L161 108"
+fill="none" stroke="#a64e55" stroke-width="5" stroke-linecap="round"/>
+<path d="M94 83 L72 91 M94 83 L99 111 M146 83 L168 91 M146 83 L141 111"
+fill="none" stroke="#f9d0c6" stroke-width="3" stroke-linecap="round"/>
+<path d="M79 108 L65 128 M99 111 L88 137 M161 108 L175 128 M141 111 L152 137"
+fill="none" stroke="#f9d0c6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M120 55 L120 172" stroke="#d9a66c" stroke-width="5" stroke-linecap="round"/>
+</svg>
+            </div>
+            <h3>{{ 'ಶ್ವಾಸಕೋಶಗಳು' if kn else 'Lungs' }}</h3>
+            <p>{{ 'ಶ್ವಾಸಕೋಶಗಳು ದೇಹಕ್ಕೆ ಆಮ್ಲಜನಕವನ್ನು ಒದಗಿಸಿ ಕಾರ್ಬನ್ ಡೈಆಕ್ಸೈಡ್ ಹೊರಹಾಕುವ ಮೂಲಕ ಉಸಿರಾಟಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತವೆ.' if kn else 'Lungs help us breathe by bringing oxygen into the body and removing carbon dioxide.' }}</p>
+        </div>
+
+        <!-- HEART -->
+        <div class="oc-card oc-reveal">
+            <div class="oc-organ">
+<svg viewBox="0 0 240 190" role="img" aria-label="Human heart anatomy illustration">
+<defs>
+<linearGradient id="heartShade" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#f28c8b"/>
+<stop offset="100%" stop-color="#a92f4d"/>
+</linearGradient>
+</defs>
+<path d="M119 163 C103 145 42 103 51 62 C58 29 98 26 119 57 C141 25 182 31 190 62 C201 104 141 147 119 163Z"
+fill="url(#heartShade)" stroke="#8f2945" stroke-width="3"/>
+<path d="M111 57 C91 36 96 13 113 13 C126 13 129 27 125 42"
+fill="none" stroke="#bd414b" stroke-width="12" stroke-linecap="round"/>
+<path d="M113 14 L103 5 M118 15 L126 5" stroke="#bd414b" stroke-width="6" stroke-linecap="round"/>
+<path d="M132 58 C145 36 166 37 173 48"
+fill="none" stroke="#477eae" stroke-width="10" stroke-linecap="round"/>
+<path d="M91 42 L91 20 M151 48 L151 20"
+stroke="#477eae" stroke-width="8" stroke-linecap="round"/>
+<path d="M119 59 L119 148 M81 75 C94 85 105 92 119 94 M157 74 C144 85 132 92 119 94"
+fill="none" stroke="#f8c2b7" stroke-width="3" stroke-linecap="round"/>
+<path d="M91 20 L79 11 M151 20 L164 11"
+stroke="#477eae" stroke-width="4" stroke-linecap="round"/>
+</svg>
+            </div>
+            <h3>{{ 'ಹೃದಯ' if kn else 'Heart' }}</h3>
+            <p>{{ 'ಹೃದಯವು ದೇಹದ ಎಲ್ಲಾ ಭಾಗಗಳಿಗೆ ರಕ್ತವನ್ನು ಪಂಪ್ ಮಾಡಿ ಆಮ್ಲಜನಕ ಮತ್ತು ಪೋಷಕಾಂಶಗಳನ್ನು ತಲುಪಿಸುತ್ತದೆ.' if kn else 'The heart pumps blood throughout the body and helps deliver oxygen and nutrients.' }}</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="oc-section" id="features">
+<div class="oc-wrap">
+
+    <div class="oc-heading oc-reveal">
+        <span class="oc-eyebrow">{{ 'ವೈಶಿಷ್ಟ್ಯಗಳು' if kn else 'Features' }}</span>
+        <h2>{{ 'ನಮ್ಮ ವೈಶಿಷ್ಟ್ಯಗಳು' if kn else 'Explore Our Features' }}</h2>
+        <p>{{ 'OrganConnect ನ ಉಪಯುಕ್ತ ವಿಭಾಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.' if kn else 'Explore the useful features available on OrganConnect.' }}</p>
+    </div>
+
+    <div class="oc-grid">
+
+        <div class="oc-card oc-feature oc-reveal">
+            <div class="oc-feature-icon">📚</div>
+            <h3>{{ 'ಲೇಖನಗಳು' if kn else 'Articles' }}</h3>
+            <p>{{ 'ಅಂಗಾಂಗ ದಾನ ಮತ್ತು ಜಾಗೃತಿಯ ಕುರಿತು ಉಪಯುಕ್ತ ಲೇಖನಗಳನ್ನು ಓದಿ.' if kn else 'Read useful articles about organ donation and awareness.' }}</p>
+            <a href="{{ url_for('articles') }}">{{ 'ಲೇಖನಗಳನ್ನು ಓದಿ' if kn else 'Explore Articles' }} →</a>
+        </div>
+
+        <div class="oc-card oc-feature oc-reveal">
+            <div class="oc-feature-icon">❓</div>
+            <h3>{{ 'ಪದೇಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು' if kn else 'FAQ' }}</h3>
+            <p>{{ 'ಅಂಗಾಂಗ ದಾನದ ಕುರಿತು ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಗಳನ್ನು ತಿಳಿಯಿರಿ.' if kn else 'Find answers to frequently asked questions.' }}</p>
+            <a href="{{ url_for('faq') }}">{{ 'ಉತ್ತರಗಳನ್ನು ನೋಡಿ' if kn else 'View FAQs' }} →</a>
+        </div>
+
+        <div class="oc-card oc-feature oc-reveal">
+            <div class="oc-feature-icon">💬</div>
+            <h3>{{ 'ಚಾಟ್‌ಬಾಟ್' if kn else 'Chatbot' }}</h3>
+            <p>{{ 'ಅಂಗಾಂಗ ದಾನದ ಬಗ್ಗೆ ಮೂಲಭೂತ ಮಾಹಿತಿ ಮತ್ತು ಉತ್ತರಗಳನ್ನು ಪಡೆಯಿರಿ.' if kn else 'Get answers to common organ donation awareness questions.' }}</p>
+            <a href="{{ url_for('chatbot') }}">{{ 'ಚಾಟ್ ಪ್ರಾರಂಭಿಸಿ' if kn else 'Chat Now' }} →</a>
+        </div>
+
+        <div class="oc-card oc-feature oc-reveal">
+            <div class="oc-feature-icon">🏥</div>
+            <h3>{{ 'ಆಸ್ಪತ್ರೆಗಳ ಮಾಹಿತಿ' if kn else 'Hospital Finder' }}</h3>
+            <p>{{ 'ನಮ್ಮ ವೇದಿಕೆಯಲ್ಲಿ ಲಭ್ಯವಿರುವ ಆಸ್ಪತ್ರೆಗಳ ಮಾಹಿತಿಯನ್ನು ವೀಕ್ಷಿಸಿ.' if kn else 'Explore hospital information available on our platform.' }}</p>
+            <a href="{{ url_for('hospitals') }}">{{ 'ಆಸ್ಪತ್ರೆಗಳನ್ನು ನೋಡಿ' if kn else 'Find Hospitals' }} →</a>
+        </div>
+
+        <div class="oc-card oc-feature oc-reveal">
+            <div class="oc-feature-icon">📝</div>
+            <h3>{{ 'ಜಾಗೃತಿ ರಸಪ್ರಶ್ನೆ' if kn else 'Awareness Quiz' }}</h3>
+            <p>{{ 'ಅಂಗಾಂಗ ದಾನದ ಕುರಿತು ನಿಮ್ಮ ತಿಳುವಳಿಕೆಯನ್ನು ಪರೀಕ್ಷಿಸಿಕೊಳ್ಳಿ.' if kn else 'Test your knowledge about organ donation.' }}</p>
+            <a href="{{ url_for('quiz') }}">{{ 'ರಸಪ್ರಶ್ನೆ ಪ್ರಾರಂಭಿಸಿ' if kn else 'Take Quiz' }} →</a>
+        </div>
+
+        <div class="oc-card oc-feature oc-reveal">
+            <div class="oc-feature-icon">📩</div>
+            <h3>{{ 'ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ' if kn else 'Contact Us' }}</h3>
+            <p>{{ 'ನಿಮ್ಮ ಪ್ರಶ್ನೆಗಳು, ಸಲಹೆಗಳು ಮತ್ತು ಅಭಿಪ್ರಾಯಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.' if kn else 'Share your questions, suggestions and feedback.' }}</p>
+            <a href="{{ url_for('contact') }}">{{ 'ಸಂಪರ್ಕಿಸಿ' if kn else 'Contact Us' }} →</a>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ================= CALL TO ACTION ================= -->
+<section class="oc-wrap" style="padding-bottom:36px">
+    <div class="oc-cta oc-reveal">
+        <h2>{{ 'ಜಾಗೃತಿಯ ಭಾಗವಾಗಿ' if kn else 'Be Part of the Awareness' }}</h2>
+        <p>{{ 'ಅಂಗಾಂಗ ದಾನದ ಬಗ್ಗೆ ತಿಳಿದುಕೊಳ್ಳಿ ಮತ್ತು ನಿಮ್ಮ ಸಮುದಾಯದಲ್ಲಿ ಜಾಗೃತಿ ಮೂಡಿಸಲು ಸಹಕರಿಸಿ.' if kn else 'Understand organ donation and help spread awareness in your community.' }}</p>
+        <a class="oc-btn oc-btn-primary" href="{{ url_for('interest') }}">
+            {{ 'ಆಸಕ್ತಿ ನೋಂದಾಯಿಸಿ' if kn else 'Register Your Interest' }} →
+        </a>
+    </div>
+</section>
+
+<!-- ================= DISCLAIMER ================= -->
+<section class="oc-wrap" style="padding-bottom:56px">
+    <div class="oc-disclaimer oc-reveal">
+        <div class="oc-d-icon">⚠️</div>
+        <div>
+            <h3>{{ 'ಮುಖ್ಯ ಸೂಚನೆ' if kn else 'Important Disclaimer' }}</h3>
+            <p>{{ 'ಈ ವೇದಿಕೆ ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಜಾಗೃತಿ ಉದ್ದೇಶಗಳಿಗಾಗಿ ಮಾತ್ರ. ಇಲ್ಲಿ ಸಲ್ಲಿಸುವ ಆಸಕ್ತಿ ನೋಂದಣಿ ಅಧಿಕೃತ ಅಂಗಾಂಗ ದಾನ ನೋಂದಣಿ ಅಥವಾ ಕಾನೂನುಬದ್ಧ ಒಪ್ಪಿಗೆಯಲ್ಲ.' if kn else 'This platform is for educational and awareness purposes only. Submitting an interest form is not official organ donor registration or legal consent.' }}</p>
+        </div>
+    </div>
+</section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+/* Gentle scroll-reveal. If JS is off, everything stays visible. */
+(function () {
+    var items = document.querySelectorAll('.oc-reveal');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window) || reduce) return;
+
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) {
+                e.target.classList.remove('oc-pre');
+                io.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    items.forEach(function (el, i) {
+        el.style.transitionDelay = ((i % 3) * 80) + 'ms';
+        el.classList.add('oc-pre');
+        io.observe(el);
+    });
+})();
+</script>
+{% endblock %}

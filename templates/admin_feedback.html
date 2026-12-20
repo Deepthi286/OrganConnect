@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ಬಳಕೆದಾರರ ಪ್ರತಿಕ್ರಿಯೆಗಳು | OrganConnect' if current_language == 'kn' else 'User Feedback | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+{% set kn = (current_language == 'kn') %}
+
+<section class="feature-page" style="max-width:1100px;">
+
+    <h1>{{ 'ಬಳಕೆದಾರರ ಪ್ರತಿಕ್ರಿಯೆಗಳು' if kn else 'User Feedback' }}</h1>
+
+    <p class="feature-muted">
+        {% if kn %}
+            ಒಟ್ಟು {{ feedbacks|length }} ಪ್ರತಿಕ್ರಿಯೆ(ಗಳು)
+        {% else %}
+            {{ feedbacks|length }} feedback message(s)
+        {% endif %}
+    </p>
+
+    {% if feedbacks %}
+        <div style="width:100%;overflow-x:auto;">
+            <table style="min-width:700px;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>{{ 'ಹೆಸರು' if kn else 'Name' }}</th>
+                        <th>{{ 'ಇಮೇಲ್' if kn else 'Email' }}</th>
+                        <th>{{ 'ಸಂದೇಶ' if kn else 'Message' }}</th>
+                        <th>{{ 'ದಿನಾಂಕ' if kn else 'Date' }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in feedbacks %}
+                        <tr>
+                            <td>{{ f.id }}</td>
+                            <td>{{ f.name }}</td>
+                            <td>{{ f.email }}</td>
+                            <td style="white-space:pre-wrap;">{{ f.message }}</td>
+                            <td>{{ f.created_at }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="feature-card">
+            <p>{{ 'ಇನ್ನೂ ಯಾವುದೇ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿಲ್ಲ.' if kn else 'No feedback received yet.' }}</p>
+        </div>
+    {% endif %}
+
+    <p style="margin-top:24px;">
+        <a href="{{ url_for('admin') }}">
+            {{ 'ನಿರ್ವಾಹಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ' if kn else 'Back to Admin Dashboard' }}
+        </a>
+    </p>
+
+</section>
+{% endblock %}

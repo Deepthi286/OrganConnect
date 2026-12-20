@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Organ Donor Interest | OrganConnect{% endblock %}
+
+{% block content %}
+
+<style>
+.donor-box {
+    max-width: 650px;
+    margin: 35px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.donor-box h2 {
+    text-align: center;
+    color: #123b63;
+}
+
+.donor-box .intro {
+    text-align: center;
+    color: #667;
+    margin-bottom: 25px;
+}
+
+.donor-box button {
+    width: 100%;
+}
+
+.donor-notice {
+    background: #eaf5f7;
+    border-left: 4px solid #087e8b;
+    padding: 14px;
+    margin-top: 20px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+</style>
+
+<div class="donor-box">
+
+    {% if current_language == 'kn' %}
+        <h2>ಅಂಗಾಂಗ ದಾನ ಆಸಕ್ತಿ ನೋಂದಣಿ</h2>
+        <p class="intro">
+            ಅಂಗಾಂಗ ದಾನದ ಜಾಗೃತಿಯಲ್ಲಿ ನಿಮ್ಮ ಆಸಕ್ತಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.
+        </p>
+    {% else %}
+        <h2>Organ Donor Interest Registration</h2>
+        <p class="intro">
+            Share your interest in organ donation awareness.
+        </p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('interest') }}">
+
+        <label>
+            {{ 'ಪೂರ್ಣ ಹೆಸರು' if current_language == 'kn' else 'Full Name' }}
+        </label>
+        <input type="text" name="name"
+               placeholder="{{ 'ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು' if current_language == 'kn' else 'Enter your full name' }}"
+               required>
+
+        <label>
+            {{ 'ವಯಸ್ಸು' if current_language == 'kn' else 'Age' }}
+        </label>
+        <input type="number" name="age"
+               min="18" max="100"
+               placeholder="{{ 'ನಿಮ್ಮ ವಯಸ್ಸು' if current_language == 'kn' else 'Enter your age' }}"
+               required>
+
+        <label>
+            {{ 'ಇಮೇಲ್ ವಿಳಾಸ' if current_language == 'kn' else 'Email Address' }}
+        </label>
+        <input type="email" name="email"
+               placeholder="{{ 'ನಿಮ್ಮ ಇಮೇಲ್' if current_language == 'kn' else 'Enter your email' }}"
+               required>
+
+        <label>
+            {{ 'ದೂರವಾಣಿ ಸಂಖ್ಯೆ' if current_language == 'kn' else 'Phone Number' }}
+        </label>
+        <input type="tel" name="phone"
+               placeholder="{{ 'ನಿಮ್ಮ ದೂರವಾಣಿ ಸಂಖ್ಯೆ' if current_language == 'kn' else 'Enter your phone number' }}"
+               required>
+
+        <label>
+            {{ 'ನಗರ' if current_language == 'kn' else 'City' }}
+        </label>
+        <input type="text" name="city"
+               placeholder="{{ 'ನಿಮ್ಮ ನಗರ' if current_language == 'kn' else 'Enter your city' }}"
+               required>
+
+        <button type="submit">
+            {{ 'ಆಸಕ್ತಿ ಸಲ್ಲಿಸಿ' if current_language == 'kn' else 'Submit Interest' }}
+        </button>
+
+    </form>
+
+    <div class="donor-notice">
+        {% if current_language == 'kn' %}
+            <strong>ಮುಖ್ಯ ಸೂಚನೆ:</strong>
+            ಈ ಫಾರ್ಮ್ ಜಾಗೃತಿಯಲ್ಲಿನ ಆಸಕ್ತಿಯನ್ನು ಮಾತ್ರ ದಾಖಲಿಸುತ್ತದೆ.
+            ಇದು ಅಧಿಕೃತ ಅಂಗಾಂಗ ದಾನಿ ನೋಂದಣಿ ಅಥವಾ ಕಾನೂನುಬದ್ಧ ಒಪ್ಪಿಗೆಯಲ್ಲ.
+            ನಿಜವಾದ ದಾನ ಪ್ರಕ್ರಿಯೆಗೆ ಅಧಿಕೃತ ವೈದ್ಯಕೀಯ ವ್ಯವಸ್ಥೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ.
+        {% else %}
+            <strong>Important Notice:</strong>
+            This form records awareness interest only. It is not an
+            official organ donor registration or legal consent.
+            Contact authorised medical services for actual donation procedures.
+        {% endif %}
+    </div>
+
+    <p style="text-align:center; margin-top:20px;">
+        <a href="{{ url_for('dashboard') }}">
+            {{ 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ' if current_language == 'kn' else 'Back to Dashboard' }}
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

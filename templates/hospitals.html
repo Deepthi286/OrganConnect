@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ಆಸ್ಪತ್ರೆ ಮಾಹಿತಿ | OrganConnect' if current_language == 'kn' else 'Hospital Finder | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+{% set kn = (current_language == 'kn') %}
+
+<section class="feature-page">
+
+    <h1>{{ 'ಆಸ್ಪತ್ರೆ ಮಾಹಿತಿ' if kn else 'Hospital Finder' }}</h1>
+
+    <p class="feature-muted">
+        {{ 'ನಮ್ಮ ವೇದಿಕೆಯಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾದ ಆಸ್ಪತ್ರೆಗಳನ್ನು ನಗರ, ಆಸ್ಪತ್ರೆಯ ಹೆಸರು ಅಥವಾ ವಿಳಾಸದ ಮೂಲಕ ಹುಡುಕಿ.' if kn else 'Search the hospitals listed on our platform by city, hospital name or address.' }}
+    </p>
+
+    <form method="GET" action="{{ url_for('hospitals') }}">
+        <label for="city">
+            {{ 'ನಗರ / ಆಸ್ಪತ್ರೆಯ ಹೆಸರು' if kn else 'City / Hospital name' }}
+        </label>
+
+        <input id="city" type="text" name="city" value="{{ city }}"
+               list="city-list" autocomplete="off"
+               placeholder="{{ 'ಉದಾ: ಬೆಂಗಳೂರು, ಧಾರವಾಡ' if kn else 'e.g. Bengaluru, Dharwad' }}">
+
+        <datalist id="city-list">
+            {% for c in cities %}
+                <option value="{{ c.city }}">
+            {% endfor %}
+        </datalist>
+
+        <button type="submit">{{ 'ಹುಡುಕಿ' if kn else 'Search' }}</button>
+
+        {% if city %}
+            <a href="{{ url_for('hospitals') }}" style="margin-left:12px;">
+                {{ 'ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ' if kn else 'Show all' }}
+            </a>
+        {% endif %}
+    </form>
+
+    {% if cities %}
+        <p class="feature-muted" style="margin-top:6px;">
+            {{ 'ಲಭ್ಯವಿರುವ ನಗರಗಳು' if kn else 'Available cities' }}:
+            {% for c in cities %}
+                <a href="{{ url_for('hospitals', city=c.city) }}"
+                   style="display:inline-block;margin:4px 6px 0 0;padding:4px 12px;border:1px solid #cfe3e1;border-radius:999px;background:#eef8f6;text-decoration:none;">
+                    {{ c.city }}
+                </a>
+            {% endfor %}
+        </p>
+    {% endif %}
+
+    <p class="feature-muted" style="margin-top:18px;">
+        {% if kn %}
+            ಒಟ್ಟು {{ hospitals|length }} ಆಸ್ಪತ್ರೆ(ಗಳು)
+        {% else %}
+            {{ hospitals|length }} hospital(s) found
+        {% endif %}
+        {% if city %}— "{{ city }}"{% endif %}
+    </p>
+
+    {% for h in hospitals %}
+        <div class="feature-card">
+            <h3 style="margin:0 0 4px;">{{ h.name }}</h3>
+            <p class="feature-muted" style="margin:0 0 10px;">📍 {{ h.city }}</p>
+
+            <p><strong>{{ 'ವಿಳಾಸ' if kn else 'Address' }}:</strong> {{ h.address }}</p>
+
+            {% if h.phone %}
+                <p><strong>{{ 'ದೂರವಾಣಿ' if kn else 'Phone' }}:</strong>
+                    <a href="tel:{{ h.phone }}">{{ h.phone }}</a>
+                </p>
+            {% endif %}
+
+            {% if h.website and (h.website.startswith('http://') or h.website.startswith('https://')) %}
+                <p><strong>{{ 'ವೆಬ್‌ಸೈಟ್' if kn else 'Website' }}:</strong>
+                    <a href="{{ h.website }}" target="_blank" rel="noopener noreferrer">{{ h.website }}</a>
+                </p>
+            {% endif %}
+
+            {% if h.notes %}
+                <p><strong>{{ 'ಟಿಪ್ಪಣಿ' if kn else 'Notes' }}:</strong> {{ h.notes }}</p>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="feature-card">
+            <p>
+                {% if city %}
+                    {{ 'ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಆಸ್ಪತ್ರೆ ಕಂಡುಬಂದಿಲ್ಲ. ಮೇಲಿನ ನಗರಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ "ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ" ಒತ್ತಿ.' if kn else 'No hospitals matched your search. Try one of the cities above or click "Show all".' }}
+                {% else %}
+                    {{ 'ಇನ್ನೂ ಯಾವುದೇ ಆಸ್ಪತ್ರೆಗಳನ್ನು ಸೇರಿಸಿಲ್ಲ.' if kn else 'No hospitals have been added yet.' }}
+                {% endif %}
+            </p>
+        </div>
+    {% endfor %}
+
+    <p class="feature-muted" style="margin-top:20px;">
+        {% if kn %}
+            ಈ ಪಟ್ಟಿ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ. ಸಂಪರ್ಕಿಸುವ ಮೊದಲು ವಿವರಗಳನ್ನು ನೇರವಾಗಿ ಆಸ್ಪತ್ರೆಯಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. ಪಟ್ಟಿಯಲ್ಲಿರುವುದು ಅಧಿಕೃತ ಅಂಗಾಂಗ ಕಸಿ ಕೇಂದ್ರ ಎಂದು ಅರ್ಥವಲ್ಲ.
+        {% else %}
+            This list is for information only. Please confirm details directly with the hospital before contacting. Being listed does not mean a hospital is an authorised transplant centre.
+        {% endif %}
+    </p>
+
+</section>
+{% endblock %}

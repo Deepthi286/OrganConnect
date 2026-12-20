@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Articles | OrganConnect{% endblock %}
+
+{% block content %}
+
+<section class="feature-page">
+
+    {% if current_language == 'kn' %}
+        <h1>ಅಂಗಾಂಗ ದಾನ ಕುರಿತು ಲೇಖನಗಳು</h1>
+        <p class="feature-muted">
+            ಅಂಗಾಂಗ ದಾನದ ಬಗ್ಗೆ ಸರಿಯಾದ ಮಾಹಿತಿ ತಿಳಿದುಕೊಳ್ಳಿ ಮತ್ತು ಜಾಗೃತಿ ಮೂಡಿಸಿ.
+        </p>
+
+        <div class="feature-card">
+            <h3>1. ಅಂಗಾಂಗ ದಾನ ಎಂದರೇನು?</h3>
+            <p>ಅಂಗಾಂಗ ದಾನ ಎಂದರೆ ಒಬ್ಬ ವ್ಯಕ್ತಿಯು ತನ್ನ ಅಂಗಾಂಗಗಳನ್ನು ಅಗತ್ಯವಿರುವ ಮತ್ತೊಬ್ಬ ವ್ಯಕ್ತಿಗೆ ದಾನ ಮಾಡುವ ಪ್ರಕ್ರಿಯೆ. ಇದರಿಂದ ಅನೇಕ ಜನರ ಜೀವನಕ್ಕೆ ಸಹಾಯವಾಗಬಹುದು.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>2. ಅಂಗಾಂಗ ದಾನದ ಮಹತ್ವ</h3>
+            <p>ಅಂಗಾಂಗ ದಾನದ ಬಗ್ಗೆ ಜನರಲ್ಲಿ ಜಾಗೃತಿ ಮೂಡಿಸುವುದು ಬಹಳ ಮುಖ್ಯ. ಸರಿಯಾದ ಮಾಹಿತಿ ಮತ್ತು ಕುಟುಂಬದೊಂದಿಗೆ ಚರ್ಚೆ ಮಾಡುವುದರಿಂದ ಜನರು ತಿಳುವಳಿಕೆಯ ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>3. ಸುರಕ್ಷಿತ ಮಾಹಿತಿ ಮತ್ತು ಒಪ್ಪಿಗೆ</h3>
+            <p>ಅಂಗಾಂಗ ದಾನಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ನಿರ್ಧಾರಗಳನ್ನು ಅಧಿಕೃತ ಆರೋಗ್ಯ ಸಂಸ್ಥೆಗಳ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ತೆಗೆದುಕೊಳ್ಳಬೇಕು. ಈ ವೆಬ್‌ಸೈಟ್ ಕೇವಲ ಜಾಗೃತಿಗಾಗಿ ಮಾತ್ರವಾಗಿದೆ.</p>
+        </div>
+
+    {% else %}
+        <h1>Organ Donation Articles</h1>
+        <p class="feature-muted">
+            Learn accurate information about organ donation and spread awareness.
+        </p>
+
+        <div class="feature-card">
+            <h3>1. Understanding Organ Donation</h3>
+            <p>Organ donation is the process of donating organs to help another person in need. It can make a meaningful difference in people's lives.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>2. Importance of Organ Donation</h3>
+            <p>Creating awareness about organ donation is important. Reliable information and family discussions can help people make informed decisions.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>3. Safe Information and Consent</h3>
+            <p>Organ donation decisions should be made with guidance from authorised healthcare organisations. This website is for awareness purposes only.</p>
+        </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ಲಾಗಿನ್ | OrganConnect' if current_language == 'kn' else 'Login | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+
+<section class="card">
+    {% if current_language == 'kn' %}
+        <h2>ಬಳಕೆದಾರರ ಲಾಗಿನ್</h2>
+        <p>ನಿಮ್ಮ ಖಾತೆಗೆ ಲಾಗಿನ್ ಆಗಿ.</p>
+    {% else %}
+        <h2>User Login</h2>
+        <p>Login to your account.</p>
+    {% endif %}
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <label>
+            {{ 'ಇಮೇಲ್ ವಿಳಾಸ' if current_language == 'kn' else 'Email Address' }}
+        </label>
+        <input type="email"
+               name="email"
+               placeholder="{{ 'ನಿಮ್ಮ ಇಮೇಲ್ ನಮೂದಿಸಿ' if current_language == 'kn' else 'Enter your email' }}"
+               required>
+
+        <label>
+            {{ 'ಪಾಸ್‌ವರ್ಡ್' if current_language == 'kn' else 'Password' }}
+        </label>
+        <input type="password"
+               name="password"
+               placeholder="{{ 'ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ' if current_language == 'kn' else 'Enter your password' }}"
+               required>
+
+        <button type="submit">
+            {{ 'ಲಾಗಿನ್' if current_language == 'kn' else 'Login' }}
+        </button>
+    </form>
+
+    <p>
+        {{ 'ಖಾತೆ ಇಲ್ಲವೇ?' if current_language == 'kn' else "Don't have an account?" }}
+        <a href="{{ url_for('register') }}">
+            {{ 'ಹೊಸ ಖಾತೆ ರಚಿಸಿ' if current_language == 'kn' else 'Create Account' }}
+        </a>
+    </p>
+</section>
+
+{% endblock %}

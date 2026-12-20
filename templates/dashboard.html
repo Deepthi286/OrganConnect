@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ಬಳಕೆದಾರರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ | OrganConnect' if current_language == 'kn' else 'User Dashboard | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .welcome-box {
+        background: linear-gradient(135deg, #123b63, #168b9b);
+        color: white;
+        padding: 40px 25px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+    .welcome-box h1 {
+        margin-bottom: 10px;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .dashboard-card {
+        background: white;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    }
+
+    .dashboard-card h2 {
+        color: #123b63;
+        margin-bottom: 12px;
+    }
+</style>
+
+<section class="welcome-box">
+    <h1>
+        {{ 'ಸ್ವಾಗತ' if current_language == 'kn' else 'Welcome' }},
+        {{ name }}!
+    </h1>
+
+    {% if current_language == 'kn' %}
+        <p>
+            ನಿಮ್ಮ OrganConnect ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಸ್ವಾಗತ.
+            ಅಂಗಾಂಗ ದಾನದ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ ಮತ್ತು ಜಾಗೃತಿ ಹರಡಿರಿ.
+        </p>
+    {% else %}
+        <p>
+            Welcome to your OrganConnect dashboard.
+            Learn, understand and spread organ donation awareness.
+        </p>
+    {% endif %}
+</section>
+
+<div class="dashboard-grid">
+
+    <section class="dashboard-card">
+        <h2>
+            {{ 'ಜಾಗೃತಿ' if current_language == 'kn' else 'Awareness' }}
+        </h2>
+
+        <p>
+            {% if current_language == 'kn' %}
+                ಅಂಗಾಂಗ ದಾನದ ಮಹತ್ವವನ್ನು ತಿಳಿಯಿರಿ ಮತ್ತು ಸರಿಯಾದ ಮಾಹಿತಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.
+            {% else %}
+                Learn about the importance of organ donation and share correct information.
+            {% endif %}
+        </p>
+
+        <a href="/#awareness" class="btn">
+            {{ 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ' if current_language == 'kn' else 'Learn More' }}
+        </a>
+    </section>
+
+    <section class="dashboard-card">
+        <h2>
+            {{ 'ನಿಮ್ಮ ಆಸಕ್ತಿ ನೋಂದಾಯಿಸಿ' if current_language == 'kn' else 'Register Your Interest' }}
+        </h2>
+
+        <p>
+            {% if current_language == 'kn' %}
+                ಅಂಗಾಂಗ ದಾನ ಜಾಗೃತಿಯಲ್ಲಿ ನಿಮ್ಮ ಆಸಕ್ತಿಯನ್ನು ದಾಖಲಿಸಿ.
+            {% else %}
+                Submit your interest in learning about organ donation awareness.
+            {% endif %}
+        </p>
+
+        <a href="{{ url_for('interest') }}" class="btn">
+            {{ 'ಆಸಕ್ತಿ ನೋಂದಣಿ' if current_language == 'kn' else 'Register Interest' }}
+        </a>
+    </section>
+
+    <section class="dashboard-card">
+        <h2>
+            {{ 'OrganConnect ಬಗ್ಗೆ' if current_language == 'kn' else 'About OrganConnect' }}
+        </h2>
+
+        <p>
+            {% if current_language == 'kn' %}
+                ಜಾಗೃತಿಯುಳ್ಳ ಮತ್ತು ಸಹಾಯ ಮನೋಭಾವದ ಸಮುದಾಯವನ್ನು ನಿರ್ಮಿಸುವ ನಮ್ಮ ಉದ್ದೇಶವನ್ನು ತಿಳಿಯಿರಿ.
+            {% else %}
+                Discover our goal of creating an informed and caring community.
+            {% endif %}
+        </p>
+
+        <a href="{{ url_for('about') }}" class="btn">
+            {{ 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ' if current_language == 'kn' else 'Know More' }}
+        </a>
+    </section>
+
+</div>
+
+{% endblock %}

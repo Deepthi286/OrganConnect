@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ನನ್ನ ಪ್ರೊಫೈಲ್ | OrganConnect' if current_language == 'kn' else 'My Profile | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+{% set kn = (current_language == 'kn') %}
+
+<div class="container">
+    <h2>{{ 'ನನ್ನ ಪ್ರೊಫೈಲ್' if kn else 'My Profile' }}</h2>
+
+    <p><strong>{{ 'ಹೆಸರು' if kn else 'Name' }}:</strong> {{ user.name }}</p>
+    <p><strong>{{ 'ಇಮೇಲ್' if kn else 'Email' }}:</strong> {{ user.email }}</p>
+
+    <p style="margin-top:20px;">
+        <a href="{{ url_for('dashboard') }}">
+            {{ 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ' if kn else 'Back to Dashboard' }}
+        </a>
+    </p>
+</div>
+{% endblock %}

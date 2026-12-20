@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ಪ್ರತಿಕ್ರಿಯೆ | OrganConnect' if current_language == 'kn' else 'Feedback | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+{% set kn = (current_language == 'kn') %}
+
+<div class="container">
+    <h2>{{ 'ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಹಂಚಿಕೊಳ್ಳಿ' if kn else 'Share Your Feedback' }}</h2>
+
+    <form method="POST">
+        <label>{{ 'ನಿಮ್ಮ ಸಂದೇಶ' if kn else 'Your Message' }}</label>
+        <textarea name="message" rows="5" required
+                  placeholder="{{ 'ನಿಮ್ಮ ಅಭಿಪ್ರಾಯವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ...' if kn else 'Write your feedback here...' }}"></textarea>
+
+        <button type="submit">{{ 'ಅಭಿಪ್ರಾಯ ಸಲ್ಲಿಸಿ' if kn else 'Submit Feedback' }}</button>
+    </form>
+
+    <p style="margin-top:20px;">
+        <a href="{{ url_for('dashboard') }}">
+            {{ 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ' if kn else 'Back to Dashboard' }}
+        </a>
+    </p>
+</div>
+{% endblock %}

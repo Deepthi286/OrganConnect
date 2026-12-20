@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ಜಾಗೃತಿ ಚಾಟ್‌ಬಾಟ್ | OrganConnect' if current_language == 'kn' else 'Awareness Chatbot | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+<section class="feature-page">
+
+    {% if current_language == 'kn' %}
+        <h1>OrganConnect ಜಾಗೃತಿ ಸಹಾಯಕ</h1>
+        <p>ಈ ಸರಳ FAQ ಚಾಟ್‌ಬಾಟ್ ಮೂಲಭೂತ ಜಾಗೃತಿ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತದೆ. ಇದು ವೈದ್ಯರಲ್ಲ; ಅರ್ಹತೆ ಅಥವಾ ತುರ್ತು ಪರಿಸ್ಥಿತಿಗಳನ್ನು ನಿರ್ಣಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</p>
+    {% else %}
+        <h1>OrganConnect Awareness Assistant</h1>
+        <p>This simple FAQ chatbot answers basic awareness questions. It is not a doctor and cannot assess eligibility or emergencies.</p>
+    {% endif %}
+
+    <form method="POST">
+        <label for="question">
+            {{ 'ಪ್ರಶ್ನೆ ಕೇಳಿ' if current_language == 'kn' else 'Ask a question' }}
+        </label>
+        <input id="question" name="question" value="{{ question }}"
+               placeholder="{{ 'ಒಪ್ಪಿಗೆ, ಅರ್ಹತೆ ಅಥವಾ ಅಂಗಾಂಗ ದಾನದ ಬಗ್ಗೆ ಕೇಳಿ...' if current_language == 'kn' else 'Ask about consent, eligibility or organ donation...' }}"
+               required>
+        <button type="submit">
+            {{ 'ಕೇಳಿ' if current_language == 'kn' else 'Ask' }}
+        </button>
+    </form>
+
+    {% if answer %}
+        <div class="feature-card">
+            <h3>{{ 'ಉತ್ತರ' if current_language == 'kn' else 'Answer' }}</h3>
+            <p>{{ answer }}</p>
+        </div>
+    {% endif %}
+
+    <p class="feature-muted">
+        {% if current_language == 'kn' %}
+            ವೈಯಕ್ತಿಕ ವೈದ್ಯಕೀಯ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಅರ್ಹ ವೈದ್ಯಕೀಯ ತಜ್ಞರನ್ನು ಅಥವಾ ಅಧಿಕೃತ ಕಸಿ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ.
+        {% else %}
+            For personal medical guidance, contact a qualified healthcare professional or authorised transplant centre.
+        {% endif %}
+    </p>
+
+</section>
+{% endblock %}

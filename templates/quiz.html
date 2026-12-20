@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Awareness Quiz | OrganConnect{% endblock %}{% block content %}
+<section class="feature-page"><h1>Organ Donation Awareness Quiz</h1><p>Test your understanding of safe and reliable awareness information.</p>
+{% if score is not none %}<div class="feature-card"><h2>Your score: {{ score }} / {{ questions|length }}</h2><p>Thank you for taking the awareness quiz.</p></div>{% endif %}
+<form method="POST">{% for item in questions %}{% set question_index = loop.index0 %}<div class="feature-card"><h3>{{ loop.index }}. {{ item.q }}</h3>{% for option in item.options %}<label style="display:block;margin:8px 0"><input style="width:auto;margin:0 8px 0 0" type="radio" name="q{{ question_index }}" value="{{ loop.index0 }}" required> {{ option }}</label>{% endfor %}</div>{% endfor %}<button type="submit">Submit Quiz</button></form></section>{% endblock %}

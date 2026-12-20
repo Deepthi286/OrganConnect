@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'ಆಸ್ಪತ್ರೆ ಪಟ್ಟಿ ನಿರ್ವಹಣೆ | OrganConnect' if current_language == 'kn' else 'Manage Hospital Directory | OrganConnect' }}
+{% endblock %}
+
+{% block content %}
+{% set kn = (current_language == 'kn') %}
+{% set confirm_msg = 'ಈ ಆಸ್ಪತ್ರೆ ಪಟ್ಟಿಯನ್ನು ಅಳಿಸಲು ನಿಮಗೆ ಖಚಿತವೇ?' if kn else 'Delete this directory entry?' %}
+
+<section class="feature-page">
+
+    <h1>{{ 'ಆಸ್ಪತ್ರೆ ಪಟ್ಟಿ ನಿರ್ವಹಣೆ' if kn else 'Manage Hospital Directory' }}</h1>
+
+    <p class="feature-muted">
+        {{ 'ನೀವು ಸ್ವತಂತ್ರವಾಗಿ ಪರಿಶೀಲಿಸಿದ ಆಸ್ಪತ್ರೆ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ಸೇರಿಸಿ. ಬಳಕೆದಾರರು ವಿವರಗಳನ್ನು ನೇರವಾಗಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಬೇಕು.' if kn else 'Add only hospital information that you have independently checked. Users should verify details directly.' }}
+    </p>
+
+    <form method="POST">
+        <label>{{ 'ಆಸ್ಪತ್ರೆಯ ಹೆಸರು *' if kn else 'Hospital name *' }}</label>
+        <input name="name" required>
+
+        <label>{{ 'ನಗರ *' if kn else 'City *' }}</label>
+        <input name="city" required>
+
+        <label>{{ 'ಪೂರ್ಣ ವಿಳಾಸ *' if kn else 'Full address *' }}</label>
+        <textarea name="address" required></textarea>
+
+        <label>{{ 'ದೂರವಾಣಿ (ಐಚ್ಛಿಕ)' if kn else 'Phone (optional)' }}</label>
+        <input name="phone">
+
+        <label>{{ 'ವೆಬ್‌ಸೈಟ್ (ಐಚ್ಛಿಕ)' if kn else 'Website (optional)' }}</label>
+        <input name="website" placeholder="https://...">
+
+        <label>{{ 'ಟಿಪ್ಪಣಿಗಳು (ಐಚ್ಛಿಕ)' if kn else 'Notes (optional)' }}</label>
+        <textarea name="notes"></textarea>
+
+        <button type="submit">{{ 'ಆಸ್ಪತ್ರೆ ಸೇರಿಸಿ' if kn else 'Add Hospital' }}</button>
+    </form>
+
+    <h2 style="margin-top:32px;">
+        {{ 'ಪ್ರಸ್ತುತ ಪಟ್ಟಿಯಲ್ಲಿರುವ ಆಸ್ಪತ್ರೆಗಳು' if kn else 'Current directory entries' }}
+    </h2>
+
+    {% for h in hospitals %}
+        <div class="feature-card">
+            <b>{{ h.name }}</b> — {{ h.city }}
+            <p>{{ h.address }}</p>
+
+            {% if h.phone %}
+                <p class="feature-muted">📞 {{ h.phone }}</p>
+            {% endif %}
+
+            {% if h.website %}
+                <p class="feature-muted">🔗 {{ h.website }}</p>
+            {% endif %}
+
+            {% if h.notes %}
+                <p class="feature-muted">📝 {{ h.notes }}</p>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('admin_hospital_delete', hospital_id=h.id) }}"
+                  data-confirm="{{ confirm_msg }}"
+                  onsubmit="return confirm(this.dataset.confirm);">
+                <button type="submit">{{ 'ಅಳಿಸಿ' if kn else 'Delete' }}</button>
+            </form>
+        </div>
+    {% else %}
+        <p>{{ 'ಇನ್ನೂ ಯಾವುದೇ ಆಸ್ಪತ್ರೆಗಳನ್ನು ಸೇರಿಸಿಲ್ಲ.' if kn else 'No hospital listings added yet.' }}</p>
+    {% endfor %}
+
+    <p style="margin-top:24px;">
+        <a href="{{ url_for('admin') }}">
+            {{ 'ನಿರ್ವಾಹಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ' if kn else 'Back to Admin Dashboard' }}
+        </a>
+    </p>
+
+</section>
+{% endblock %}

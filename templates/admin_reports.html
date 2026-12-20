@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Admin Reports | OrganConnect{% endblock %}{% block content %}
+<section class="feature-page"><h1>Admin Reports & Analytics</h1><div class="stats-grid">
+{% for label,value in [('Users',totals.users),('Interest Registrations',totals.interests),('Feedback',totals.feedback),('Contact Messages',totals.contacts),('Hospital Listings',totals.hospitals)] %}
+<div class="feature-card"><h3>{{ label }}</h3><h2>{{ value }}</h2></div>{% endfor %}</div>
+<h2>Interest registrations by city</h2>{% for row in city_stats %}<div class="feature-card"><b>{{ row.city }}</b> — {{ row.total }}</div>{% else %}<p>No registration data yet.</p>{% endfor %}</section>{% endblock %}

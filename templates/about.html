@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}About Organ Donation | OrganConnect{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    {% if current_language == 'kn' %}
+        <h1>ಅಂಗಾಂಗ ದಾನದ ಬಗ್ಗೆ</h1>
+        <p>ಪ್ರತಿಯೊಂದು ಜೀವವೂ ಅಮೂಲ್ಯ. ತಿಳಿಯಿರಿ, ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ಜಾಗೃತಿ ಮೂಡಿಸಿ.</p>
+    {% else %}
+        <h1>About Organ Donation</h1>
+        <p>Every Life Matters. Learn, Share and Create Awareness.</p>
+    {% endif %}
+</section>
+
+<section class="about-card">
+    {% if current_language == 'kn' %}
+        <h2>1. ಅಂಗಾಂಗ ದಾನ ?</h2>
+        <p>ಅಂಗಾಂಗ ದಾನ ಎಂದರೆ ಅಂಗಾಂಗ ಅಥವಾ ಅಂಗಾಂಶದ ಅಗತ್ಯವಿರುವ ವ್ಯಕ್ತಿಗೆ ವೈದ್ಯಕೀಯ ವ್ಯವಸ್ಥೆಯ ಮೂಲಕ ದಾನ ಮಾಡುವುದು.</p>
+    {% else %}
+        <h2>1.  Organ donation?</h2>
+        <p>Organ donation is the process of donating an organ or tissue to help someone who needs a transplant through authorised medical systems.</p>
+    {% endif %}
+</section>
+
+<section class="about-card">
+    {% if current_language == 'kn' %}
+        <h2>2. ಅಂಗಾಂಗ ದಾನ ಏಕೆ ಮುಖ್ಯ?</h2>
+        <p>ಅಂಗಾಂಗ ದಾನದ ಜಾಗೃತಿಯು ಕಸಿ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಮತ್ತು ಇತರರಿಗೆ ಸಹಾಯ ಮಾಡುವ ಮಹತ್ವವನ್ನು ತಿಳಿಯಲು ನೆರವಾಗುತ್ತದೆ.</p>
+    {% else %}
+        <h2>2. Why is Organ Donation Important?</h2>
+        <p>Organ donation awareness helps people understand transplantation and learn about the importance of helping others.</p>
+    {% endif %}
+</section>
+
+<section class="about-card">
+    {% if current_language == 'kn' %}
+        <h2>3. ಅಂಗಾಂಗ ದಾನದ ವಿಧಗಳು</h2>
+        <p>ವೈದ್ಯಕೀಯ ಅರ್ಹತೆ ಮತ್ತು ಅನ್ವಯಿಸುವ ಕಾನೂನುಗಳ ಪ್ರಕಾರ ಜೀವಂತ ದಾನ ಅಥವಾ ಮರಣಾನಂತರದ ದಾನ ಇರಬಹುದು.</p>
+    {% else %}
+        <h2>3. Types of Organ Donation</h2>
+        <p>Organ donation may involve living donation or deceased donation, depending on medical suitability and applicable laws.</p>
+    {% endif %}
+</section>
+
+<section class="about-card">
+    {% if current_language == 'kn' %}
+        <h2>4. ಯಾರು ದಾನ ಮಾಡಬಹುದು?</h2>
+        <p>ದಾನಿಯ ಅರ್ಹತೆಯು ವೈದ್ಯಕೀಯ ಪರೀಕ್ಷೆ, ದಾನದ ವಿಧ ಮತ್ತು ಅನ್ವಯಿಸುವ ನಿಯಮಗಳನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ಅಧಿಕೃತ ವೈದ್ಯಕೀಯ ತಜ್ಞರ ಸಲಹೆ ಅಗತ್ಯ.</p>
+    {% else %}
+        <h2>4. Who Can Donate?</h2>
+        <p>Eligibility depends on medical assessment, donation type and applicable rules. Authorised medical professionals provide guidance.</p>
+    {% endif %}
+</section>
+
+<section class="about-card">
+    {% if current_language == 'kn' %}
+        <h2>5. OrganConnect ನ ಉದ್ದೇಶ</h2>
+        <p>OrganConnect ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಶೈಕ್ಷಣಿಕ ಮಾಹಿತಿಯನ್ನು ಹಂಚಿಕೊಂಡು ಜನರಲ್ಲಿ ಅಂಗಾಂಗ ದಾನದ ಬಗ್ಗೆ ಅರಿವು ಮೂಡಿಸುವ ವೇದಿಕೆಯಾಗಿದೆ.</p>
+    {% else %}
+        <h2>5. Our Purpose – OrganConnect</h2>
+        <p>OrganConnect is an educational awareness platform that shares information in English and Kannada and helps people understand organ donation.</p>
+    {% endif %}
+</section>
+
+<section class="about-card">
+    {% if current_language == 'kn' %}
+        <h2>ಮುಖ್ಯ ಸೂಚನೆ</h2>
+        <p>ಈ ವೆಬ್‌ಸೈಟ್ ಶಿಕ್ಷಣ ಮತ್ತು ಜಾಗೃತಿಗಾಗಿ ಮಾತ್ರ. ಇದು ಅಧಿಕೃತ ದಾನಿ ನೋಂದಣಿ ಅಥವಾ ಕಾನೂನುಬದ್ಧ ಒಪ್ಪಿಗೆ ವ್ಯವಸ್ಥೆಯಲ್ಲ.</p>
+    {% else %}
+        <h2>Important Notice</h2>
+        <p>This website is for education and awareness only. It is not an official donor registration service or a legal consent system.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    {% if current_language == 'kn' %}
+        <h2>ಜಾಗೃತಿ ಮೂಡಿಸಿ</h2>
+        <p>ತಿಳಿಯಿರಿ, ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ಭರವಸೆ ಮೂಡಿಸಿ.</p>
+        <a href="/dashboard" class="btn">ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ</a>
+    {% else %}
+        <h2>Spread Awareness</h2>
+        <p>Learn, Share and Inspire Hope.</p>
+        <a href="/dashboard" class="btn">Back to Dashboard</a>
+    {% endif %}
+</section>
+
+{% endblock %}
